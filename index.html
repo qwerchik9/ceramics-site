@@ -78,7 +78,7 @@ nav a:hover{color:var(--terra)}
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .gal figure{border-radius:8px 24px 8px 24px;overflow:hidden;background:#fff9ef;transition:transform .3s,box-shadow .3s}
 .gal figure:hover{transform:scale(1.04);box-shadow:0 16px 30px rgba(58,42,34,.18)}
-.gal svg{display:block;width:100%;height:auto}
+.gal img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
 .gal figcaption{padding:12px 16px;font-size:.9rem;color:var(--muted)}
 
 /* ===== 6. Таблица ===== */
@@ -248,10 +248,10 @@ footer{background:var(--ink);color:#e9dfcf;padding:44px 0 26px}
     <h2>Работы учеников</h2>
     <p class="lead">Всё это сделали люди, которые впервые сели за круг.</p>
     <div class="gal">
-      <figure><svg viewBox="0 0 200 180" role="img" aria-label="Терракотовая чаша"><rect width="200" height="180" fill="#e8d8bd"/><path d="M30 70h140c0 50-30 80-70 80S30 120 30 70z" fill="#b5532f"/><ellipse cx="100" cy="70" rx="70" ry="10" fill="#8f3f22"/></svg><figcaption>Чаша «Рассвет» — Анна, ручная лепка</figcaption></figure>
-      <figure><svg viewBox="0 0 200 180" role="img" aria-label="Зелёная кружка"><rect width="200" height="180" fill="#dfe3d0"/><rect x="55" y="45" width="80" height="95" rx="10" fill="#6f8467"/><path d="M135 70c30-5 30 45 0 45" stroke="#6f8467" stroke-width="10" fill="none"/><rect x="55" y="45" width="80" height="12" fill="#4f6249"/></svg><figcaption>Кружка «Мох» — Игорь, круг</figcaption></figure>
-      <figure><svg viewBox="0 0 200 180" role="img" aria-label="Охристая ваза"><rect width="200" height="180" fill="#efe2c4"/><path d="M85 25h30l-3 25c25 15 38 40 33 75-3 22-20 35-45 35s-42-13-45-35c-5-35 8-60 33-75z" fill="#d49a3a"/><path d="M62 100h76" stroke="#8f3f22" stroke-width="4"/></svg><figcaption>Ваза «Янтарь» — Мария, круг</figcaption></figure>
-      <figure><svg viewBox="0 0 200 180" role="img" aria-label="Крапчатая тарелка"><rect width="200" height="180" fill="#ead9c9"/><ellipse cx="100" cy="95" rx="78" ry="30" fill="#f6efe3"/><ellipse cx="100" cy="92" rx="55" ry="18" fill="#b5532f"/><g fill="#6f8467"><circle cx="80" cy="90" r="4"/><circle cx="105" cy="96" r="4"/><circle cx="125" cy="88" r="4"/></g></svg><figcaption>Тарелка «Крапинка» — Олег и Лена, лепка</figcaption></figure>
+      <figure><img src="chasha-rassvet.jpg" alt="Терракотовая чаша с охристым краем" loading="lazy"><figcaption>Чаша «Рассвет» — Анна, ручная лепка</figcaption></figure>
+      <figure><img src="kruzhka-moh.jpg" alt="Зелёная керамическая кружка" loading="lazy"><figcaption>Кружка «Мох» — Игорь, круг</figcaption></figure>
+      <figure><img src="vaza-yantar.jpg" alt="Ваза под янтарной глазурью" loading="lazy"><figcaption>Ваза «Янтарь» — Мария, круг</figcaption></figure>
+      <figure><img src="tarelka-krapinka.jpg" alt="Крапчатая тарелка с терракотовой серединой" loading="lazy"><figcaption>Тарелка «Крапинка» — Олег и Лена, лепка</figcaption></figure>
     </div>
   </div>
 </section>
