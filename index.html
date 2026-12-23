@@ -66,7 +66,8 @@ nav a:hover{color:var(--terra)}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .card{background:#fff9ef;border:1px solid var(--cream-2);border-radius:22px 8px 22px 8px;padding:26px;display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s}
 .card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 18px 34px rgba(58,42,34,.15);border-color:var(--ochre)}
-.card .ic{font-size:2.2rem;margin-bottom:10px}
+.card .ic{display:grid;place-items:center;width:52px;height:52px;margin-bottom:14px;border-radius:16px 6px 16px 6px;background:var(--cream-2);color:var(--terra)}
+.card .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .card h3{font-size:1.25rem;margin-bottom:8px}
 .card p{color:var(--muted);font-size:.95rem}
 .meta{margin:14px 0;font-size:.9rem;color:var(--sage-d);font-weight:600}
@@ -234,10 +235,10 @@ footer{background:var(--ink);color:#e9dfcf;padding:44px 0 26px}
     <h2>Форматы занятий</h2>
     <p class="lead">Выберите, как провести время: в одиночку, вдвоём или в компании.</p>
     <div class="grid4">
-      <article class="card"><span class="ic">🏺</span><h3>Мастер-класс на круге</h3><p>Первое знакомство с гончарным кругом. Мастер ведёт вас от комка глины до готовой чаши.</p><div class="meta">2,5 часа · до 8 человек</div><div class="price">3 500 ₽</div><a href="#book" class="btn btn-main" data-format="Мастер-класс на круге">Выбрать</a></article>
-      <article class="card"><span class="badge">Для пары</span><span class="ic">🤲</span><h3>Ручная лепка</h3><p>Без круга: лепим тарелки, кружки и подсвечники. Подходит парам и компаниям друзей.</p><div class="meta">2 часа · до 8 человек</div><div class="price">2 800 ₽</div><a href="#book" class="btn btn-main" data-format="Ручная лепка">Выбрать</a></article>
-      <article class="card"><span class="ic">🎨</span><h3>Роспись и глазурь</h3><p>Расписываем готовые изделия и выбираем цвет глазури. Результат виден после обжига.</p><div class="meta">1,5 часа · до 10 человек</div><div class="price">2 200 ₽</div><a href="#book" class="btn btn-main" data-format="Роспись и глазурь">Выбрать</a></article>
-      <article class="card"><span class="ic">🔥</span><h3>Курс гончарного круга</h3><p>Четыре занятия, чтобы научиться центровать глину и делать посуду, которой пользуешься каждый день.</p><div class="meta">4 × 3 часа · до 6 человек</div><div class="price">14 000 ₽</div><a href="#book" class="btn btn-main" data-format="Курс гончарного круга">Выбрать</a></article>
+      <article class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-.5 3c3 1.5 4.5 4.5 4 8-.5 4-3 7-6.5 7s-6-3-6.5-7c-.5-3.5 1-6.5 4-8z"/></svg></span><h3>Мастер-класс на круге</h3><p>Первое знакомство с гончарным кругом. Мастер ведёт вас от комка глины до готовой чаши.</p><div class="meta">2,5 часа · до 8 человек</div><div class="price">3 500 ₽</div><a href="#book" class="btn btn-main" data-format="Мастер-класс на круге">Выбрать</a></article>
+      <article class="card"><span class="badge">Для пары</span><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-3 2-5 4-5l2 4M20 13c0-3-2-5-4-5l-2 4M4 13c1 4 4 7 8 7s7-3 8-7"/></svg></span><h3>Ручная лепка</h3><p>Без круга: лепим тарелки, кружки и подсвечники. Подходит парам и компаниям друзей.</p><div class="meta">2 часа · до 8 человек</div><div class="price">2 800 ₽</div><a href="#book" class="btn btn-main" data-format="Ручная лепка">Выбрать</a></article>
+      <article class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg></span><h3>Роспись и глазурь</h3><p>Расписываем готовые изделия и выбираем цвет глазури. Результат виден после обжига.</p><div class="meta">1,5 часа · до 10 человек</div><div class="price">2 200 ₽</div><a href="#book" class="btn btn-main" data-format="Роспись и глазурь">Выбрать</a></article>
+      <article class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 2 1.5 3 2.5 3 0-3-1-5 0-8z"/></svg></span><h3>Курс гончарного круга</h3><p>Четыре занятия, чтобы научиться центровать глину и делать посуду, которой пользуешься каждый день.</p><div class="meta">4 × 3 часа · до 6 человек</div><div class="price">14 000 ₽</div><a href="#book" class="btn btn-main" data-format="Курс гончарного круга">Выбрать</a></article>
     </div>
   </div>
 </section>
