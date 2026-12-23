@@ -124,7 +124,7 @@ form{background:var(--cream);color:var(--ink);border-radius:24px 8px 24px 8px;pa
 form h3{margin-bottom:18px;font-size:1.4rem}
 .field{margin-bottom:16px}
 label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
-input,select{width:100%;padding:12px 14px;border:1px solid #cdbfa8;border-radius:10px;background:#fffdf8;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cdbfa8;border-radius:10px;background:#fffdf8;font:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s}
 input:hover,select:hover{border-color:var(--ochre)}
 input:focus,select:focus{outline:none;border-color:var(--terra);box-shadow:0 0 0 3px rgba(181,83,47,.25)}
 .err{color:#a3301a;font-size:.85rem;min-height:1.2em;margin-top:4px}
@@ -313,6 +313,7 @@ footer{background:var(--ink);color:#e9dfcf;padding:44px 0 26px}
             <option>Мастер-класс на круге</option><option>Ручная лепка</option>
             <option>Роспись и глазурь</option><option>Курс гончарного круга</option>
           </select><div class="err" id="err-format"></div></div>
+        <div class="field"><label for="date">Желаемая дата</label><input id="date" name="date" type="date"><div class="err" id="err-date"></div></div>
         <button type="submit" class="btn btn-main">Записаться</button>
       </div>
       <div class="ok" id="ok" role="status"><span>🏺</span><h3 id="okText"></h3><p>Мы позвоним вам в течение дня.</p></div>
@@ -355,6 +356,11 @@ footer{background:var(--ink);color:#e9dfcf;padding:44px 0 26px}
     b.addEventListener('click', () => { document.getElementById('format').value = b.dataset.format; });
   });
 
+  // Поле даты: нельзя выбрать прошедший день
+  const dateInput = document.getElementById('date');
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  dateInput.min = today.toISOString().slice(0, 10);
+
   // Проверка и «отправка» формы
   const form = document.getElementById('form');
   form.addEventListener('submit', e => {
@@ -362,11 +368,13 @@ footer{background:var(--ink);color:#e9dfcf;padding:44px 0 26px}
     const name = form.name.value.trim();
     const phone = form.phone.value.trim();
     const format = form.format.value;
+    const date = form.date.value;
     const digits = phone.replace(/\D/g, '');
     const errors = {
       name: name.length < 2 ? 'Введите имя' : '',
       phone: (!/^[+\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 12) ? 'Введите телефон, например +7 900 000-00-00' : '',
-      format: format ? '' : 'Выберите формат занятия'
+      format: format ? '' : 'Выберите формат занятия',
+      date: !date ? 'Выберите дату занятия' : (date < dateInput.min ? 'Эта дата уже прошла' : '')
     };
     let valid = true;
     for (const k in errors) {
@@ -374,9 +382,10 @@ footer{background:var(--ink);color:#e9dfcf;padding:44px 0 26px}
       if (errors[k]) valid = false;
     }
     if (!valid) return;
-    console.log('Заявка:', { name, phone, format }); // здесь можно подключить отправку на сервер
+    console.log('Заявка:', { name, phone, format, date }); // здесь можно подключить отправку на сервер
     document.getElementById('formBody').style.display = 'none';
     document.getElementById('okText').textContent = 'Спасибо, ' + name + '!';
+    document.getElementById('okText').textContent += ' Ждём вас ' + date.split('-').reverse().join('.');
     document.getElementById('ok').style.display = 'block';
   });
 </script>
