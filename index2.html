@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Глина и огонь — студия керамики в Санкт-Петербурге</title>
+  <meta name="description" content="Студия керамики «Глина и огонь» в Санкт-Петербурге. Мастер-классы для новичков, ручная лепка и курсы гончарного круга." />
+  <style>
+    /* ========================= */
+    /* 1. Сброс и базовые стили  */
+    /* ========================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    :root {
+      --cream: #F3E9D7;
+      --cream-light: #FAF4E8;
+      --terracotta: #B8533A;
+      --terracotta-dark: #9A422D;
+      --ochre: #C99A3C;
+      --ochre-light: #E0B867;
+      --green: #6B7A5F;
+      --green-dark: #525F4A;
+      --brown-dark: #3D2E24;
+      --brown-soft: #6B5445;
+      --shadow: 0 6px 20px rgba(61, 46, 36, 0.12);
+      --shadow-hover: 0 14px 30px rgba(61, 46, 36, 0.2);
+      --radius: 14px;
+      --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--brown-dark);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: Georgia, "Times New Roman", "Playfair Display", serif;
+      font-weight: 700;
+      color: var(--brown-dark);
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 1rem; }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.4rem); }
+
+    p { margin-bottom: 1rem; }
+
+    a {
+      color: var(--terracotta);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    a:hover { color: var(--terracotta-dark); }
+
+    img, svg { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--terracotta);
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ========================= */
+    /* 2. Шапка (sticky)         */
+    /* ========================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(243, 233, 215, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(61, 46, 36, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .logo svg {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .main-nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .main-nav a {
+      color: var(--brown-dark);
+      font-size: 0.95rem;
+      position: relative;
+      padding: 4px 0;
+    }
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transition: width var(--transition);
+    }
+    .main-nav a:hover::after { width: 100%; }
+
+    /* ========================= */
+    /* 3. Главный экран (hero)   */
+    /* ========================= */
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(201, 154, 60, 0.25), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(184, 83, 58, 0.18), transparent 55%),
+        linear-gradient(135deg, var(--cream) 0%, var(--cream-light) 100%);
+    }
+
+    .hero-content {
+      max-width: 640px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-subtitle {
+      display: inline-block;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      margin-bottom: 24px;
+    }
+    .hero h1 span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .hero-text {
+      font-size: 1.15rem;
+      color: var(--brown-soft);
+      margin-bottom: 36px;
+      max-width: 520px;
+    }
+
+    .hero-decor {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45%;
+      max-width: 500px;
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    /* ========================= */
+    /* 4. Кнопки                 */
+    /* ========================= */
+    .btn {
+      display: inline-block;
+      padding: 16px 34px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: var(--cream-light);
+      box-shadow: 0 6px 18px rgba(184, 83, 58, 0.3);
+    }
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+      color: var(--cream-light);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(184, 83, 58, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--terracotta);
+      border: 2px solid var(--terracotta);
+    }
+    .btn-secondary:hover {
+      background: var(--terracotta);
+      color: var(--cream-light);
+      transform: translateY(-3px);
+    }
+
+    /* ========================= */
+    /* 5. О студии               */
+    /* ========================= */
+    .about {
+      background: var(--cream-light);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--brown-soft);
+      font-size: 1.05rem;
+    }
+    .about-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .about-image svg {
+      width: 100%;
+      max-width: 380px;
+      filter: drop-shadow(0 12px 24px rgba(61, 46, 36, 0.15));
+    }
+
+    /* ========================= */
+    /* 6. Форматы занятий        */
+    /* ========================= */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .format-card {
+      background: var(--cream-light);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      transition: all var(--transition);
+      border: 1px solid rgba(61, 46, 36, 0.06);
+    }
+    .format-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: transparent;
+    }
+    .format-card .icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--transition);
+    }
+    .format-card:hover .icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+    .format-card h3 {
+      margin-bottom: 12px;
+      color: var(--brown-dark);
+    }
+    .format-card p {
+      color: var(--brown-soft);
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    .icon-1 { background: linear-gradient(135deg, var(--terracotta), var(--ochre)); }
+    .icon-2 { background: linear-gradient(135deg, var(--green), var(--green-dark)); }
+    .icon-3 { background: linear-gradient(135deg, var(--ochre), var(--ochre-light)); }
+    .icon-4 { background: linear-gradient(135deg, var(--terracotta-dark), var(--terracotta)); }
+
+    /* ========================= */
+    /* 7. Галерея работ          */
+    /* ========================= */
+    .gallery {
+      background: var(--cream-light);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .gallery-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform var(--transition);
+    }
+    .gallery-tile:hover {
+      transform: scale(1.03);
+    }
+    .gallery-tile svg {
+      width: 100%;
+      height: 100%;
+    }
+    .gallery-tile::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px;
+      background: linear-gradient(to top, rgba(61, 46, 36, 0.75), transparent);
+      color: var(--cream-light);
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all var(--transition);
+    }
+    .gallery-tile:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================= */
+    /* 8. Стоимость и расписание */
+    /* ========================= */
+    .price-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      background: var(--cream-light);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    thead {
+      background: var(--terracotta);
+      color: var(--cream-light);
+    }
+    th, td {
+      padding: 18px 20px;
+      text-align: left;
+      font-size: 0.98rem;
+    }
+    th {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(61, 46, 36, 0.08);
+      transition: background var(--transition);
+    }
+    tbody tr:hover {
+      background: rgba(201, 154, 60, 0.08);
+    }
+    tbody tr:last-child { border-bottom: none; }
+    td.price {
+      font-weight: 700;
+      color: var(--terracotta);
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+    }
+
+    /* ========================= */
+    /* 9. Отзывы                 */
+    /* ========================= */
+    .reviews {
+      background: var(--cream-light);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--cream);
+      padding: 32px 28px;
+      border-radius: var(--radius);
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border-left: 4px solid var(--ochre);
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+    .review-card::before {
+      content: "“";
+      position: absolute;
+      top: 8px;
+      right: 20px;
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: var(--terracotta);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    .review-text {
+      font-style: italic;
+      color: var(--brown-soft);
+      margin-bottom: 20px;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cream-light);
+      font-weight: 700;
+      font-family: Georgia, serif;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+    .review-format {
+      font-size: 0.85rem;
+      color: var(--brown-soft);
+    }
+
+    /* ========================= */
+    /* 10. Запись и контакты     */
+    /* ========================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-form {
+      background: var(--cream-light);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--brown-dark);
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid rgba(61, 46, 36, 0.15);
+      border-radius: 10px;
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--brown-dark);
+      transition: all var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(184, 83, 58, 0.1);
+    }
+
+    .form-success {
+      display: none;
+      padding: 16px;
+      background: rgba(107, 122, 95, 0.15);
+      color: var(--green-dark);
+      border-radius: 10px;
+      margin-top: 16px;
+      font-weight: 600;
+    }
+    .form-success.show { display: block; }
+
+    .contact-info h3 {
+      margin-bottom: 20px;
+    }
+    .contact-list {
+      list-style: none;
+    }
+    .contact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px dashed rgba(61, 46, 36, 0.15);
+    }
+    .contact-list li:last-child { border-bottom: none; }
+    .contact-list svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--terracotta);
+    }
+    .contact-list strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--brown-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 2px;
+    }
+    .contact-list span {
+      color: var(--brown-dark);
+      font-weight: 500;
+    }
+
+    /* ========================= */
+    /* 11. Подвал                */
+    /* ========================= */
+    .site-footer {
+      background: var(--brown-dark);
+      color: var(--cream);
+      padding: 40px 0 24px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(243, 233, 215, 0.15);
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+    .footer-logo svg { width: 32px; height: 32px; }
+    .footer-copy {
+      font-size: 0.88rem;
+      color: rgba(243, 233, 215, 0.7);
+      text-align: center;
+      padding-top: 20px;
+    }
+
+    /* ========================= */
+    /* 12. Адаптивность          */
+    /* ========================= */
+    @media (max-width: 960px) {
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .about-image { order: -1; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-decor {
+        opacity: 0.35;
+        right: -100px;
+        width: 60%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      section { padding: 60px 0; }
+      .header-inner { padding: 14px 16px; }
+      .main-nav ul { gap: 14px; }
+      .main-nav a { font-size: 0.85rem; }
+      .logo { font-size: 1.05rem; }
+      .logo svg { width: 32px; height: 32px; }
+      .hero { min-height: auto; padding: 60px 0 80px; }
+      .hero-content { text-align: left; }
+      .hero-decor { display: none; }
+      .contact-form { padding: 28px 22px; }
+      .container { padding: 0 16px; }
+      th, td { padding: 14px 12px; font-size: 0.9rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 420px) {
+      .main-nav ul { gap: 10px; }
+      .main-nav a { font-size: 0.78rem; }
+      .logo span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================= -->
+  <!-- 1. ШАПКА                  -->
+  <!-- ========================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="logo" aria-label="Глина и огонь — на главную">
+        <!-- Логотип: стилизованная ваза -->
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#B8533A"/>
+              <stop offset="100%" stop-color="#C99A3C"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 10 h20 v4 c0 6 -4 10 -4 16 c0 4 6 8 6 18 c0 6 -6 10 -12 10 c-6 0 -12 -4 -12 -10 c0 -10 6 -14 6 -18 c0 -6 -4 -10 -4 -16 z"
+                fill="url(#logoGrad)"/>
+          <ellipse cx="32" cy="10" rx="10" ry="2.5" fill="#3D2E24" opacity="0.3"/>
+        </svg>
+        <span>Глина и огонь</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="#about">О студии</a></li>
+          <li><a href="#formats">Занятия</a></li>
+          <li><a href="#gallery">Работы</a></li>
+          <li><a href="#pricing">Цены</a></li>
+          <li><a href="#contact">Записаться</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========================= -->
+    <!-- 2. ГЛАВНЫЙ ЭКРАН          -->
+    <!-- ========================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-subtitle">Студия керамики · Санкт-Петербург</span>
+          <h1>Прикоснись к <span>глине</span><br/>и создай своё</h1>
+          <p class="hero-text">
+            Уютная мастерская в сердце Петербурга, где каждый может почувствовать себя
+            гончаром. Мастер-классы для новичков, авторские курсы и тёплая компания
+            единомышленников.
+          </p>
+          <a href="#contact" class="btn btn-primary">Записаться на мастер-класс</a>
+        </div>
+      </div>
+
+      <!-- Декоративная SVG-ваза -->
+      <svg class="hero-decor" viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="vaseBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D4724A"/>
+            <stop offset="60%" stop-color="#B8533A"/>
+            <stop offset="100%" stop-color="#8A3A24"/>
+          </linearGradient>
+          <linearGradient id="vaseHighlight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#fff" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="vaseShadow" cx="0.5" cy="1" r="0.6">
+            <stop offset="0%" stop-color="#3D2E24" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#3D2E24" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Тень под вазой -->
+        <ellipse cx="200" cy="470" rx="130" ry="18" fill="url(#vaseShadow)"/>
+
+        <!-- Тело вазы -->
+        <path d="M140 90
+                 C 140 90, 130 110, 130 140
+                 C 130 180, 90 220, 90 290
+                 C 90 380, 140 440, 200 440
+                 C 260 440, 310 380, 310 290
+                 C 310 220, 270 180, 270 140
+                 C 270 110, 260 90, 260 90
+                 Z"
+              fill="url(#vaseBody)"/>
+
+        <!-- Горлышко -->
+        <ellipse cx="200" cy="90" rx="60" ry="12" fill="#8A3A24"/>
+        <ellipse cx="200" cy="88" rx="50" ry="8" fill="#3D2E24" opacity="0.6"/>
+
+        <!-- Блик -->
+        <path d="M150 150
+                 C 140 200, 130 260, 140 340
+                 C 145 380, 165 420, 200 430"
+              stroke="url(#vaseHighlight)" stroke-width="30" fill="none" stroke-linecap="round"/>
+
+        <!-- Декоративный орнамент -->
+        <path d="M115 280 Q 200 260 285 280" stroke="#C99A3C" stroke-width="3" fill="none" opacity="0.6"/>
+        <path d="M115 300 Q 200 280 285 300" stroke="#C99A3C" stroke-width="2" fill="none" opacity="0.4"/>
+
+        <!-- Веточка внутри -->
+        <path d="M200 90 Q 195 50 180 30" stroke="#6B7A5F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="178" cy="28" rx="6" ry="10" fill="#6B7A5F" transform="rotate(-30 178 28)"/>
+        <ellipse cx="190" cy="45" rx="5" ry="8" fill="#7A8B6F" transform="rotate(20 190 45)"/>
+      </svg>
+    </section>
+
+    <!-- ========================= -->
+    <!-- 3. О СТУДИИ               -->
+    <!-- ========================= -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>О студии</h2>
+            <p>
+              «Глина и огонь» — это камерная мастерская в Петроградском районе,
+              где запахи влажной глины и тёплого чая смешиваются с тихим гудением
+              гончарного круга.
+            </p>
+            <p>
+              Мы открылись в 2019 году с простой идеей: дать каждому возможность
+              своими руками создать что-то настоящее. Здесь не бывает «некрасиво»
+              и «неправильно» — каждый отпечаток пальца на глине становится частью
+              истории.
+            </p>
+            <p>
+              Приходите одни, с друзьями или в подарок близким — у нас найдётся
+              формат именно для вас.
+            </p>
+          </div>
+
+          <div class="about-image">
+            <!-- Иллюстрация вазы -->
+            <svg viewBox="0 0 300 400" aria-hidden="true">
+              <defs>
+                <linearGradient id="aboutVase" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E0B867"/>
+                  <stop offset="50%" stop-color="#C99A3C"/>
+                  <stop offset="100%" stop-color="#9A7328"/>
+                </linearGradient>
+                <linearGradient id="aboutVase2" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#fff" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Круг-подложка -->
+              <circle cx="150" cy="200" r="140" fill="#F3E9D7" opacity="0.6"/>
+
+              <!-- Тень -->
+              <ellipse cx="150" cy="355" rx="80" ry="10" fill="#3D2E24" opacity="0.15"/>
+
+              <!-- Ваза -->
+              <path d="M110 90
+                       C 110 90, 105 105, 105 125
+                       C 105 155, 75 185, 75 240
+                       C 75 305, 115 345, 150 345
+                       C 185 345, 225 305, 225 240
+                       C 225 185, 195 155, 195 125
+                       C 195 105, 190 90, 190 90
+                       Z"
+                    fill="url(#aboutVase)"/>
+
+              <!-- Горлышко -->
+              <ellipse cx="150" cy="90" rx="40" ry="8" fill="#8A6A20"/>
+              <ellipse cx="150" cy="89" rx="32" ry="5" fill="#3D2E24" opacity="0.5"/>
+
+              <!-- Блик -->
+              <path d="M115 140
+                       C 108 180, 100 230, 108 290
+                       C 112 320, 125 340, 150 345"
+                    stroke="url(#aboutVase2)" stroke-width="22" fill="none" stroke-linecap="round"/>
+
+              <!-- Орнамент -->
+              <path d="M88 230 Q 150 215 212 230" stroke="#6B7A5F" stroke-width="2.5" fill="none" opacity="0.7"/>
+              <path d="M88 245 Q 150 230 212 245" stroke="#6B7A5F" stroke-width="2" fill="none" opacity="0.5"/>
+              <circle cx="110" cy="260" r="3" fill="#6B7A5F" opacity="0.6"/>
+              <circle cx="150" cy="255" r="3" fill="#6B7A5F" opacity="0.6"/>
+              <circle cx="190" cy="260" r="3" fill="#6B7A5F" opacity="0.6"/>
+
+              <!-- Цветок сверху -->
+              <path d="M150 90 Q 148 60 140 40" stroke="#6B7A5F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="140" cy="38" r="8" fill="#B8533A"/>
+              <circle cx="140" cy="38" r="3" fill="#C99A3C"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- 4. ФОРМАТЫ ЗАНЯТИЙ        -->
+    <!-- ========================= -->
+    <section class="formats" id="formats">
+      <div class="container">
+        <h2 class="section-title">Форматы занятий</h2>
+
+        <div class="formats-grid">
+          <article class="format-card">
+            <div class="icon icon-1" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36">
+                <path d="M12 10 h16 v3 c0 4 -3 7 -3 11 c0 3 4 6 4 12 c0 4 -5 7 -9 7 c-4 0 -9 -3 -9 -7 c0 -6 4 -9 4 -12 c0 -4 -3 -7 -3 -11 z"
+                      fill="#F3E9D7"/>
+              </svg>
+            </div>
+            <h3>Пробный урок</h3>
+            <p>Знакомство с глиной и гончарным кругом за одно занятие. Унесёте свою первую чашку.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="icon icon-2" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36">
+                <circle cx="20" cy="20" r="12" fill="none" stroke="#F3E9D7" stroke-width="3"/>
+                <circle cx="20" cy="20" r="5" fill="#F3E9D7"/>
+              </svg>
+            </div>
+            <h3>Гончарный круг</h3>
+            <p>Курс из 6 занятий: от центровки глины до самостоятельного создания сосудов.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="icon icon-3" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36">
+                <path d="M8 28 Q 20 10 32 28 Z" fill="#F3E9D7"/>
+                <circle cx="20" cy="22" r="3" fill="#C99A3C"/>
+              </svg>
+            </div>
+            <h3>Ручная лепка</h3>
+            <p>Техники жгутов, пластов и лессовка. Создаём тарелки, скульптуры и декор.</p>
+          </article>
+
+          <article class="format-card">
+            <div class="icon icon-4" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="36" height="36">
+                <path d="M10 12 L30 12 L28 32 L12 32 Z" fill="#F3E9D7"/>
+                <path d="M14 12 v-4 h12 v4" stroke="#F3E9D7" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <h3>Мастер-класс в подарок</h3>
+            <p>Готовый сертификат на любое занятие. Красивая открытка и тёплые впечатления.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- 5. ГАЛЕРЕЯ РАБОТ          -->
+    <!-- ========================= -->
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <h2 class="section-title">Работы учеников</h2>
+
+        <div class="gallery-grid">
+          <!-- Плитка 1: ваза -->
+          <div class="gallery-tile" data-label="Ваза «Охра»">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E0B867"/>
+                  <stop offset="100%" stop-color="#9A7328"/>
+                </linearGradient>
+              </defs>
+              <rect width="200" height="200" fill="#F3E9D7"/>
+              <circle cx="100" cy="100" r="80" fill="#FAF4E8"/>
+              <path d="M70 60 C 70 60, 65 75, 65 90 C 65 115, 50 135, 50 160 C 50 180, 75 190, 100 190 C 125 190, 150 180, 150 160 C 150 135, 135 115, 135 90 C 135 75, 130 60, 130 60 Z"
+                    fill="url(#g1)"/>
+              <ellipse cx="100" cy="60" rx="30" ry="5" fill="#6B4A18"/>
+            </svg>
+          </div>
+
+          <!-- Плитка 2: чашка -->
+          <div class="gallery-tile" data-label="Чашка «Терракот»">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D4724A"/>
+                  <stop offset="100%" stop-color="#8A3A24"/>
+                </linearGradient>
+              </defs>
+              <rect width="200" height="200" fill="#FAF4E8"/>
+              <circle cx="100" cy="100" r="80" fill="#F3E9D7"/>
+              <path d="M50 90 L50 150 Q 50 170 70 170 L130 170 Q 150 170 150 150 L150 90 Z"
+                    fill="url(#g2)"/>
+              <path d="M150 100 Q 175 100 175 125 Q 175 150 150 150" stroke="#8A3A24" stroke-width="8" fill="none"/>
+              <ellipse cx="100" cy="90" rx="50" ry="8" fill="#5A2818"/>
+              <path d="M80 115 Q 100 105 120 115" stroke="#F3E9D7" stroke-width="2" fill="none" opacity="0.5"/>
+            </svg>
+          </div>
+
+          <!-- Плитка 3: тарелка -->
+          <div class="gallery-tile" data-label="Тарелка «Лес»">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="g3" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0%" stop-color="#8A9A7A"/>
+                  <stop offset="100%" stop-color="#525F4A"/>
+                </radialGradient>
+              </defs>
+              <rect width="200" height="200" fill="#F3E9D7"/>
+              <ellipse cx="100" cy="105" rx="80" ry="22" fill="#3D2E24" opacity="0.2"/>
+              <ellipse cx="100" cy="100" rx="80" ry="20" fill="url(#g3)"/>
+              <ellipse cx="100" cy="98" rx="60" ry="14" fill="#6B7A5F"/>
+              <ellipse cx="100" cy="96" rx="40" ry="9" fill="#8A9A7A"/>
+              <path d="M85 96 Q 100 90 115 96" stroke="#F3E9D7" stroke-width="1.5" fill="none" opacity="0.6"/>
+            </svg>
+          </div>
+
+          <!-- Плитка 4: кувшин -->
+          <div class="gallery-tile" data-label="Кувшин «Тёплый»">
+            <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#B8533A"/>
+                  <stop offset="100%" stop-color="#6B2E1E"/>
+                </linearGradient>
+              </defs>
+              <rect width="200" height="200" fill="#FAF4E8"/>
+              <circle cx="100" cy="100" r="80" fill="#F3E9D7"/>
+              <path d="M75 60 L75 80 C 75 100, 55 120, 55 150 C 55 175, 80 185, 100 185 C 120 185, 145 175, 145 150 C 145 120, 125 100, 125 80 L125 60 Z"
+                    fill="url(#g4)"/>
+              <path d="M125 75 Q 155 80 155 110 Q 155 135 130 140" stroke="#6B2E1E" stroke-width="7" fill="none"/>
+              <ellipse cx="100" cy="60" rx="25" ry="5" fill="#3D1810"/>
+              <path d="M70 120 Q 100 115 130 120" stroke="#C99A3C" stroke-width="2" fill="none" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- 6. СТОИМОСТЬ И РАСПИСАНИЕ -->
+    <!-- ========================= -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <h2 class="section-title">Стоимость и расписание</h2>
+
+        <div class="price-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Формат</th>
+                <th scope="col">Длительность</th>
+                <th scope="col">Дни</th>
+                <th scope="col">Стоимость</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Пробный урок</td>
+                <td>1,5 часа</td>
+                <td>Сб, Вс</td>
+                <td class="price">2 500 ₽</td>
+              </tr>
+              <tr>
+                <td>Гончарный круг (курс)</td>
+                <td>6 занятий по 2 часа</td>
+                <td>Вт, Чт, 19:00</td>
+                <td class="price">18 000 ₽</td>
+              </tr>
+              <tr>
+                <td>Ручная лепка</td>
+                <td>3 часа</td>
+                <td>Ср, Пт, 18:30</td>
+                <td class="price">3 200 ₽</td>
+              </tr>
+              <tr>
+                <td>Мастер-класс в подарок</td>
+                <td>2 часа</td>
+                <td>Любой день по записи</td>
+                <td class="price">4 500 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- 7. ОТЗЫВЫ                 -->
+    <!-- ========================= -->
+    <section class="reviews">
+      <div class="container">
+        <h2 class="section-title">Отзывы</h2>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-text">
+              Пришла на пробный урок в подарок от подруги — и влюбилась. Два часа
+              за гончарным кругом пролетели как десять минут. Унесла домой свою
+              первую, пусть и кривоватую, чашку. Теперь хожу на курс.
+            </p>
+            <div class="review-author">
+              <div class="review-avatar" style="background: linear-gradient(135deg, #B8533A, #C99A3C);">А</div>
+              <div>
+                <div class="review-name">Анна К.</div>
+                <div class="review-format">Гончарный круг, 3 месяца</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-text">
+              Атмосфера в студии — отдельный вид искусства. Пахнет глиной, играет
+              тихая музыка, мастера подсказывают, но не навязывают. Лучший способ
+              отдохнуть после рабочей недели.
+            </p>
+            <div class="review-author">
+              <div class="review-avatar" style="background: linear-gradient(135deg, #6B7A5F, #525F4A);">М</div>
+              <div>
+                <div class="review-name">Михаил Д.</div>
+                <div class="review-format">Ручная лепка</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <p class="review-text">
+              Дарила маме сертификат на мастер-класс — она в восторге. Теперь
+              ходим вместе по субботам. Очень душевное место, куда хочется
+              возвращаться.
+            </p>
+            <div class="review-author">
+              <div class="review-avatar" style="background: linear-gradient(135deg, #C99A3C, #E0B867);">Е</div>
+              <div>
+                <div class="review-name">Елена С.</div>
+                <div class="review-format">Мастер-класс в подарок</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- 8. ЗАПИСЬ И КОНТАКТЫ      -->
+    <!-- ========================= -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title">Запись и контакты</h2>
+
+        <div class="contact-grid">
+          <form class="contact-form" id="bookingForm" novalidate>
+            <div class="form-group">
+              <label for="name">Ваше имя</label>
+              <input type="text" id="name" name="name" placeholder="Как к вам обращаться?" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+
+            <div class="form-group">
+              <label for="format">Формат занятия</label>
+              <select id="format" name="format" required>
+                <option value="" disabled selected>Выберите формат</option>
+                <option value="trial">Пробный урок</option>
+                <option value="wheel">Гончарный круг (курс)</option>
+                <option value="hand">Ручная лепка</option>
+                <option value="gift">Мастер-класс в подарок</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+
+            <div class="form-success" id="formSuccess">
+              Спасибо! Мы свяжемся с вами в течение дня, чтобы подобрать удобное время.
+            </div>
+          </form>
+
+          <aside class="contact-info">
+            <h3>Как нас найти</h3>
+            <ul class="contact-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <div>
+                  <strong>Адрес</strong>
+                  <span>Санкт-Петербург, ул. Большая Монетная, 14</span>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <div>
+                  <strong>Телефон</strong>
+                  <span><a href="tel:+78121234567">+7 (812) 123-45-67</a></span>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <div>
+                  <strong>Почта</strong>
+                  <span><a href="mailto:hello@glinaiogon.ru">hello@glinaiogon.ru</a></span>
+                </div>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <div>
+                  <strong>Часы работы</strong>
+                  <span>Ежедневно, 11:00 – 21:00</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================= -->
+  <!-- 9. ПОДВАЛ                 -->
+  <!-- ========================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M22 10 h20 v4 c0 6 -4 10 -4 16 c0 4 6 8 6 18 c0 6 -6 10 -12 10 c-6 0 -12 -4 -12 -10 c0 -10 6 -14 6 -18 c0 -6 -4 -10 -4 -16 z"
+                  fill="#C99A3C"/>
+          </svg>
+          <span>Глина и огонь</span>
+        </div>
+        <div>
+          <a href="tel:+78121234567" style="color: var(--cream);">+7 (812) 123-45-67</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2019–2026 Студия керамики «Глина и огонь». Санкт-Петербург.</p>
+    </div>
+  </footer>
+
+  <!-- ========================= -->
+  <!-- Минимальный JS: обработка формы -->
+  <!-- ========================= -->
+  <script>
+    (function () {
+      var form = document.getElementById('bookingForm');
+      var success = document.getElementById('formSuccess');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = form.name.value.trim();
+        var phone = form.phone.value.trim();
+        var format = form.format.value;
+
+        if (!name || !phone || !format) {
+          alert('Пожалуйста, заполните все поля формы.');
+          return;
+        }
+
+        // Имитация отправки (без внешних API)
+        success.classList.add('show');
+        form.reset();
+
+        setTimeout(function () {
+          success.classList.remove('show');
+        }, 6000);
+      });
+    })();
+  </script>
+
+</body>
+</html>
